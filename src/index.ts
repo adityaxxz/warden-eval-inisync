@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import * as chokidar from 'chokidar';
+import {watch} from 'chokidar';
 import log from './log';
 import {defaultConfig, Config} from './config';
 import {syncIniFiles} from './ini-sync';
@@ -47,7 +47,7 @@ const patternToWatch = path.join(
   applicationConfig.watchPattern,
 );
 
-const watcher = chokidar.watch(patternToWatch, {ignoreInitial: true});
+const watcher = watch(patternToWatch, {ignoreInitial: true});
 
 watcher.on('ready', () => {
   log.info(`Watching for new files matching: ${patternToWatch}`);
