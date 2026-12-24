@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import * as chokidar from 'chokidar';
+import chokidar from 'chokidar';
 import log from './log';
 import {defaultConfig, Config} from './config';
 import {syncIniFiles} from './ini-sync';
