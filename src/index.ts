@@ -49,6 +49,7 @@ const patternToWatch = path.join(
 
 const watcher = chokidar.watch(applicationConfig.watchPath, {
   ignoreInitial: true,
+  depth: 0,
   ignored: (filePath, stats) => {
     if (stats?.isFile()) {
       const filename = path.basename(filePath);
