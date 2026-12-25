@@ -3,9 +3,10 @@ module.exports = {
   testEnvironment: 'node',
   // Skip compiled copies of the tests in build/.
   testPathIgnorePatterns: ['/node_modules/', '/build/'],
-  extensionsToTreatAsEsm: ['.ts'],
   transform: {
     '^.+.tsx?$': ['ts-jest', {useESM: true}],
   },
-  transformIgnorePatterns: [],
+  moduleNameMapper: {
+    '^(\\.{1,2}/.*)\\.js$': '$1',
+  },
 };
